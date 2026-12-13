@@ -2,7 +2,7 @@
 name: storelink
 description: Use when the user wants to create or manage a Store.link online store, including creating a new store, products (add, edit, price, stock, hide), categories, orders (find, ship, cancel, add tracking, take an order for a customer), customers, sales, best sellers and shipping times, coupons, pages (About, FAQ, policies), storefront design (hero, page sections, colors, logo, menus, announcement bar), store settings (open, closed or test mode, password, currency, language, shipping, checkout form, SEO, domain, where orders are sent, analytics, pixels, custom code, webhooks) and team members. Uses the Store.link connector tools.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Store.link
@@ -19,7 +19,7 @@ Store.link runs online stores. The connector's tools create stores, and read and
 
 - **Changes are live.** There are no drafts. Products, coupons, pages, design and settings change on the storefront the moment a tool succeeds. After a design or page change, share the storefront or page URL.
 - **Settings apply on the first call.** Don't ask before changing a setting the user requested. Make the change, then report it and any consequence the result names, e.g. a currency change doesn't convert prices. The exceptions are under "Confirm before these".
-- **Products live in a Google Sheet** (the Product Sheet). `create_product` and `update_product` write to it. Renaming products or categories, deleting products and bulk edits happen in the sheet. A `live` result is on the storefront now; `saved_pending_sync` means the sheet has the change and the storefront catches up within minutes. After the user edits the sheet, `sync_product_sheet` publishes their changes at once.
+- **Product changes sync with Google Sheets.** `create_product` and `update_product` save to the store. The Product Sheet syncs in the background and gains image columns when a gallery needs more space. After the user edits the sheet, call `sync_product_sheet` to import their changes.
 - **Variants.** A store's variant options (`get_store` → `variant_options`, e.g. Size, Color) define its variants: one per combination of option values, each with its own price, stock and images. With no variant options, a product has exactly one variant.
 - **Lists are saved whole.** Page blocks, menus, checkout fields, shipping methods, custom code and webhooks each save as one list. Read it first (`get_design` or `get_settings`), send every item back in order with its `id`, and change only what was asked. An item left out is deleted.
 - **Plans.** The plan gates how many stores an account can have, coupons, custom pages, analytics, custom domains, integrations, team members, extra shipping methods and checkout fields, and how many orders a month are visible. On `plan_upgrade_required`, name the plan needed once and stop. Don't retry or work around it, e.g. by discounting prices instead of creating a coupon. If `list_orders` returns `hidden_by_plan` above zero, say some orders are hidden because the store is over its monthly order limit.
@@ -51,7 +51,7 @@ Change one order at a time. `update_order_status` refuses the status an order al
 4. `create_store`. It takes about half a minute and publishes the store. Share the storefront `url` and the `design_url`, and use the returned `store_id` from then on.
 5. Payments aren't set up yet. Give the user the payments link from `next_steps`, then offer to add products or change the design.
 
-Store.link keeps each store's products and orders in the user's Google Sheets. On `google_sheets_access_required`, show the user the link in the message, wait until they say they're done, then call `create_store` again with the same answers. A call with the same store name within 10 minutes returns or finishes that store instead of making a second one. So after an error, retry with the same name. On `conflict`, another call is still creating the store; wait a minute first.
+Store.link syncs each store's products and orders with the user's Google Sheets. On `google_sheets_access_required`, show the user the link in the message, wait until they say they're done, then call `create_store` again with the same answers. A call with the same store name within 10 minutes returns or finishes that store instead of making a second one. So after an error, retry with the same name. On `conflict`, another call is still creating the store; wait a minute first.
 
 ### "Add this product at $24 in Tees"
 
@@ -68,7 +68,9 @@ Store.link keeps each store's products and orders in the user's Google Sheets. O
 
 ### Categories and Product Sheet columns
 
-- **Order, image and SEO:** `update_categories`. Categories are renamed in the Product Sheet; after the user adds or renames one there, call `sync_product_sheet`.
+- Use `update_categories` to change order, images and SEO.
+- For a **global rename**, direct the user to **Settings → Categories** in the dashboard. This updates product memberships, links and coupon targets together.
+- Editing category names in the Product Sheet or with `update_product` changes membership for those products only. Even a sheet-wide replacement creates a separate category if the name is new. Call `sync_product_sheet` after sheet edits.
 - **Filters, variant options, product details and Sheet Formulas:** `get_settings` with `page: "products"` for the columns each can use, then `update_product_sheet_settings`, which needs confirmation.
 
 ### Find an order
