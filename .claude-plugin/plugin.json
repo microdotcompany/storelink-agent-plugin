@@ -2,7 +2,7 @@
   "name": "storelink",
   "displayName": "Storelink",
   "version": "1.0.5",
-  "description": "Publish a Storelink store, manage products and orders, send order emails, delete pages and coupons, change team access and track sales.",
+  "description": "Create and publish a Storelink store, manage products and orders, send order emails, delete pages and coupons, change team access and track sales.",
   "author": {
     "name": "Storelink",
     "email": "care@store.link",
