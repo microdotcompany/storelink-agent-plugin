@@ -1,0 +1,27 @@
+{
+  "name": "storelink",
+  "displayName": "Storelink",
+  "version": "1.0.6",
+  "description": "Create and publish a Storelink store, manage products and orders, send order emails, delete pages and coupons, change team access and track sales.",
+  "author": {
+    "name": "Storelink",
+    "email": "care@store.link",
+    "url": "https://store.link"
+  },
+  "homepage": "https://store.link",
+  "repository": "https://github.com/microdotcompany/storelink-agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "storelink",
+    "ecommerce",
+    "online-store",
+    "orders",
+    "products",
+    "coupons"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://store.link/help/",
+  "supportUrl": "https://store.link/help/contact",
+  "privacyPolicyUrl": "https://store.link/privacy",
+  "termsOfServiceUrl": "https://store.link/terms"
+}

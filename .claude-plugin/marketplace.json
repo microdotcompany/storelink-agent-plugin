@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "storelink",
+  "description": "Create and manage an online store with Storelink.",
+  "owner": {
+    "name": "Storelink",
+    "email": "care@store.link",
+    "url": "https://store.link"
+  },
+  "plugins": [
+    {
+      "name": "storelink",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
