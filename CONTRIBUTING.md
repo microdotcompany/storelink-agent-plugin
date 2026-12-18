@@ -14,11 +14,19 @@ This repo is the Storelink plugin for Claude Code and for Codex/ChatGPT: one ski
 | `mcp.json`                         | Codex/ChatGPT (`type: streamable-http`, CIMD OAuth)                                          |
 | `skills/storelink/`                | both                                                                                         |
 
+## Claude directory
+
+Edit the shared README, skill and icon on `main`. The Validate workflow builds and checks the Claude package on each push and pull request. After a successful push to `main`, it publishes the validated files to the generated `claude` branch if the contents changed. Never edit that branch by hand.
+
+In the Claude developer portal, select the `claude` branch and leave the plugin folder blank. The workflow puts the icon at `.claude-plugin/icon.png` and updates the listing path. Only Claude's `.mcp.json` ships there. Keep OpenAI's `mcp.json` with its OAuth settings on `main`.
+
+When adding a file the Claude plugin needs, include it in the build step in [the workflow](.github/workflows/validate.yml).
+
 ## Rules
 
 - No secrets, hooks, commands, agents or `userConfig`. OpenAI's directory rejects them and Claude's chat surfaces ignore them.
 - No `.DS_Store` files, symlinks or submodules.
-- No `AGENTS.md`, `CLAUDE.md` or other agent instruction files. The directory ships the whole repo as the plugin and refuses any file an agent may take as instructions, which is why these notes live here.
+- No `AGENTS.md`, `CLAUDE.md` or other agent instruction files.
 - The skill is provider-neutral: write "the assistant", never "Claude" or "ChatGPT". Keep `SKILL.md` under 300 lines.
 - The tools describe themselves. The skill teaches workflow and domain (stores, the Product Sheet, live changes, customer emails, plan limits), not tool parameters. When a tool changes in the dashboard repo, check the recipes still match.
 - Bump `version` in `.claude-plugin/plugin.json` and `plugin.json`, and `metadata.version` in `SKILL.md`, together. CI checks they match.

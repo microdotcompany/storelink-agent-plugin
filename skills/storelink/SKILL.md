@@ -2,7 +2,7 @@
 name: storelink
 description: Use when the user wants to create, publish or manage a Storelink online store, including products (price, stock, variants, categories, Google Sheets sync), orders (find, create, ship, cancel, email customers tracking updates), customers, sales, best sellers, shipping times, creating or deleting coupons and pages, storefront design (hero, sections, colors, logo, menus, announcement bar), settings (store status, password, domain, currency, language, shipping, checkout, SEO, order destinations, analytics, pixels, custom code and webhooks), sending team invitations or changing team access.
 metadata:
-  version: 1.0.5
+  version: 1.0.6
 ---
 
 # Storelink
