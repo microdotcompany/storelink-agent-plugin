@@ -2,7 +2,7 @@
 name: storelink
 description: Use when the user wants to create, publish or manage a Storelink online store, including products (price, stock, variants, categories, Google Sheets sync), orders (find, create, ship, cancel, email customers tracking updates), customers, sales, best sellers, shipping times, creating or deleting coupons and pages, storefront design (hero, sections, colors, logo, menus, announcement bar), settings (store status, password, domain, currency, language, shipping, checkout, SEO, order destinations, analytics, pixels, custom code and webhooks), sending team invitations or changing team access.
 metadata:
-  version: 1.0.6
+  version: 1.0.7
 ---
 
 # Storelink
@@ -11,7 +11,7 @@ Storelink runs online stores. The connector's tools create stores, and read and 
 
 ## Before you start
 
-- **No Storelink tools?** The connector isn't connected or signed in. Ask the user to add Storelink in their app's connector or MCP settings and sign in with their Storelink account. Setup steps for each app are on the dashboard's **AI agents** page (https://dashboard.store.link/ai-agents).
+- **No Storelink tools?** Ask the user to check their connection and sign in with their Storelink account. The Storelink dashboard’s **AI agents** page has help for each app.
 - **Pick the store.** Call `list_stores`. If there are several and the user hasn't said which, ask. Pass that `store_id` on every call for the rest of the conversation. If there are none, offer to create one.
 - **Roles.** Tools act with the user's role in each store, so some may be missing or return `insufficient_permission`. Only owners can change domains, resend or cancel invitations, or remove other members. Say which role is needed and don't retry.
 
@@ -57,7 +57,7 @@ Storelink keeps each store's products and orders in the user's Google Sheets. On
 
 1. `get_store` for categories, `variant_options` and currency. If the store's currency isn't the one the user named, check before converting.
 2. If the store has variant options, ask which values to offer (e.g. sizes S, M, L) and their stock, unless the user said. Make one variant per combination.
-3. Images: use an online URL as-is. For a local file, call `upload_image`, upload the file as its description says, then use `image_url`. If you can't read local files or run commands, ask for a public URL.
+3. Use an online image URL as-is. For a local image, follow `upload_image` and use the resulting `image_url`. If the app can't upload local images, ask for a public URL.
 4. `create_product` with `name`, `categories: ["Tees"]`, a `description` and the variants. A category name that doesn't exist yet creates it.
 
 ### Change a price or stock, or hide a product
@@ -154,8 +154,8 @@ Special cases:
 | `invalid_input`                 | Fix the input using the message and try once more                                                             |
 | `not_found`                     | Read the list again (`get_settings`, `list_coupons`, `search_products`…) for the right id                     |
 | `conflict`                      | Tell the user what's in the way. The message names it, e.g. a domain in use or an existing item               |
-| `internal_error`                | Try once more; if it fails again, suggest the dashboard at https://dashboard.store.link                       |
+| `internal_error`                | Try once more. If it fails again, suggest the Storelink dashboard.                                           |
 
 ## Done in the dashboard instead
 
-Payments can't be changed here because they hold payment-account credentials. Say so and link the `dashboard_url` from `get_settings` page `payments`. Billing and plans, deleting or transferring a store, push notifications, test webhooks, and deleting or bulk-editing products (in the Product Sheet) also need https://dashboard.store.link.
+Payment settings are read-only to protect payment account details. Say so and link the `dashboard_url` from `get_settings` page `payments`. Use the Storelink dashboard for billing and plans, deleting or transferring a store, push notifications and test webhooks. Delete or bulk-edit products in the Product Sheet.
