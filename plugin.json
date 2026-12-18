@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "storelink",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Start an online store with a conversation. Add products, manage orders, check sales and make it your own with Storelink.",
   "author": {
     "name": "Storelink",
