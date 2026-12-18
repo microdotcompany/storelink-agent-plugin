@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "storelink",
-  "version": "1.0.1",
-  "description": "Start an online store with a conversation. Add products, manage orders, check sales and make it your own with Store.link.",
+  "version": "1.0.4",
+  "description": "Start an online store with a conversation. Add products, manage orders, check sales and make it your own with Storelink.",
   "author": {
-    "name": "Store.link",
+    "name": "Storelink",
     "email": "care@store.link",
     "url": "https://store.link"
   },
@@ -22,10 +22,10 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Store.link",
+        "displayName": "Storelink",
         "shortDescription": "Create and run an online store",
-        "longDescription": "Store.link for ChatGPT lets you create and run an online store from a conversation. Tell it what you want to sell to get started. Your products live in Google Sheets, and changes in the sheet sync to your store instantly.\n\nTry asking:\n- \"Create an online store for my homemade candles.\"\n- \"Update the price of my Lavender Candle to $10.\" \n- \"Mark my newest pending order as shipped.\"\n- \"How were my sales this month?.\"\n- \"Create an about page for my store.\"\n\nSign in with your Store.link account, or create one in a few seconds when you connect.",
-        "developerName": "Store.link",
+        "longDescription": "Storelink for ChatGPT lets you create and run an online store from a conversation. Tell it what you want to sell to get started. Your products live in Google Sheets, and changes in the sheet sync to your store instantly.\n\nTry asking:\n- \"Create an online store for my homemade candles.\"\n- \"Update the price of my Lavender Candle to $10.\" \n- \"Mark my newest pending order as shipped.\"\n- \"How were my sales this month?.\"\n- \"Create an about page for my store.\"\n\nSign in with your Storelink account, or create one in a few seconds when you connect.",
+        "developerName": "Storelink",
         "category": "Business & Operations",
         "capabilities": [
           "Read",
@@ -96,7 +96,7 @@
         }
       },
       "publication": {
-        "release_notes": "Create your Store.link store from a conversation. Add products, manage orders, see what's selling and make the storefront your own."
+        "release_notes": "Create your Storelink store from a conversation. Add products, manage orders, see what's selling and make the storefront your own."
       }
     }
   }

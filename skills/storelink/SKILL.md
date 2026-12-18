@@ -1,21 +1,21 @@
 ---
 name: storelink
-description: Use when the user wants to create or manage a Store.link online store, including creating a new store, products (add, edit, price, stock, hide), categories, orders (find, ship, cancel, add tracking, take an order for a customer), customers, sales, best sellers and shipping times, coupons, pages (About, FAQ, policies), storefront design (hero, page sections, colors, logo, menus, announcement bar), store settings (open, closed or test mode, password, currency, language, shipping, checkout form, SEO, domain, where orders are sent, analytics, pixels, custom code, webhooks) and team members. Uses the Store.link connector tools.
+description: Use when the user wants to create or manage a Storelink online store, including creating a new store, products (add, edit, price, stock, hide), categories, orders (find, ship, cancel, add tracking, take an order for a customer), customers, sales, best sellers and shipping times, coupons, pages (About, FAQ, policies), storefront design (hero, page sections, colors, logo, menus, announcement bar), store settings (open, closed or test mode, password, currency, language, shipping, checkout form, SEO, domain, where orders are sent, analytics, pixels, custom code, webhooks) and team members. Uses the Storelink connector tools.
 metadata:
-  version: 1.0.1
+  version: 1.0.4
 ---
 
-# Store.link
+# Storelink
 
-Store.link runs online stores. The connector's tools create stores, and read and change the stores a merchant belongs to. Each tool describes its own inputs. This skill covers how a store works and the common jobs.
+Storelink runs online stores. The connector's tools create stores, and read and change the stores a merchant belongs to. Each tool describes its own inputs. This skill covers how a store works and the common jobs.
 
 ## Before you start
 
-- **No Store.link tools?** The connector isn't connected or signed in. Ask the user to add Store.link in their app's connector or MCP settings and sign in with their Store.link account. Setup steps for each app are on the dashboard's **AI agents** page (https://dashboard.store.link/ai-agents).
+- **No Storelink tools?** The connector isn't connected or signed in. Ask the user to add Storelink in their app's connector or MCP settings and sign in with their Storelink account. Setup steps for each app are on the dashboard's **AI agents** page (https://dashboard.store.link/ai-agents).
 - **Pick the store.** Call `list_stores`. If there are several and the user hasn't said which, ask. Pass that `store_id` on every call for the rest of the conversation. If there are none, offer to create one.
 - **Roles.** Tools act with the user's role in each store, so some may be missing or return `insufficient_permission`. Domains, and resending or cancelling invites, are owner only. Say which role is needed (the owner changes roles in the dashboard) and don't retry.
 
-## How a Store.link store works
+## How a Storelink store works
 
 - **Changes are live.** There are no drafts. Products, coupons, pages, design and settings change on the storefront the moment a tool succeeds. After a design or page change, share the storefront or page URL.
 - **Settings apply on the first call.** Don't ask before changing a setting the user requested. Make the change, then report it and any consequence the result names, e.g. a currency change doesn't convert prices. The exceptions are under "Confirm before these".
@@ -51,7 +51,7 @@ Change one order at a time. `update_order_status` refuses the status an order al
 4. `create_store`. It takes about half a minute and publishes the store. Share the storefront `url` and the `design_url`, and use the returned `store_id` from then on.
 5. Payments aren't set up yet. Give the user the payments link from `next_steps`, then offer to add products or change the design.
 
-Store.link keeps each store's products and orders in the user's Google Sheets. On `google_sheets_access_required`, show the user the link in the message, wait until they say they're done, then call `create_store` again with the same answers. A call with the same store name within 10 minutes returns or finishes that store instead of making a second one. So after an error, retry with the same name. On `conflict`, another call is still creating the store; wait a minute first.
+Storelink keeps each store's products and orders in the user's Google Sheets. On `google_sheets_access_required`, show the user the link in the message, wait until they say they're done, then call `create_store` again with the same answers. A call with the same store name within 10 minutes returns or finishes that store instead of making a second one. So after an error, retry with the same name. On `conflict`, another call is still creating the store; wait a minute first.
 
 ### "Add this product at $24 in Tees"
 
@@ -139,7 +139,7 @@ To edit a page, `list_pages`, `get_page`, then `update_page` with the whole new 
 
 Special cases:
 
-- **Domain:** `update_store_domain`. The old address stops working at once; tell the user. For a custom domain, give them the DNS records from the result to add at their domain provider. Store.link doesn't check them.
+- **Domain:** `update_store_domain`. The old address stops working at once; tell the user. For a custom domain, give them the DNS records from the result to add at their domain provider. Storelink doesn't check them.
 - **Language:** switching `language` with `update_translations` resets every storefront string to that language's defaults, custom wording included. Read `get_settings` page `translations` first so you can tell the user which custom wording was reset.
 - **Team:** `invite_team_member` with the email and role. Invites expire after 7 days. Member and invite ids come from `get_settings` page `team`.
 

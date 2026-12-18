@@ -1,9 +1,9 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "storelink",
-  "description": "The official Store.link plugin.",
+  "description": "The official Storelink plugin.",
   "owner": {
-    "name": "Store.link",
+    "name": "Storelink",
     "email": "care@store.link",
     "url": "https://store.link"
   },

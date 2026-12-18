@@ -1,10 +1,10 @@
 {
   "name": "storelink",
-  "displayName": "Store.link",
-  "version": "1.0.1",
-  "description": "Create your Store.link store and run it from a conversation. Add products, ship orders, check sales and change your design by asking.",
+  "displayName": "Storelink",
+  "version": "1.0.4",
+  "description": "Create your Storelink store and run it from a conversation. Add products, ship orders, check sales and change your design by asking.",
   "author": {
-    "name": "Store.link",
+    "name": "Storelink",
     "email": "care@store.link",
     "url": "https://store.link"
   },

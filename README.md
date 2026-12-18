@@ -1,6 +1,6 @@
-# Store.link plugin for Claude, ChatGPT and Codex
+# Storelink plugin for Claude, ChatGPT and Codex
 
-[Store.link](https://store.link) turns a Google Sheet into an online store. This plugin lets you create and run that store from a conversation. Ask things like:
+[Storelink](https://store.link) turns a Google Sheet into an online store. This plugin lets you create and run that store from a conversation. Ask things like:
 
 - "Create a store for my homemade candles"
 - "Add this product at $24 in Tees"
@@ -30,7 +30,7 @@ codex plugin add storelink@storelink
 
 ### claude.ai, Claude Desktop and ChatGPT
 
-Add Store.link from the app's connector or plugin directory, or add a custom connector with the URL `https://dashboard.store.link/mcp`.
+Add Storelink from the app's connector or plugin directory, or add a custom connector with the URL `https://dashboard.store.link/mcp`.
 
 ### Connector only
 
@@ -55,11 +55,11 @@ Payments, billing and deleting a store stay in the [dashboard](https://dashboard
 
 ## Disconnect
 
-In the Store.link dashboard, open **AI agents** in the sidebar and click **Disconnect** next to the app.
+In the Storelink dashboard, open **AI agents** in the sidebar and click **Disconnect** next to the app.
 
 ## Support
 
-[store.link/help](https://store.link/help/) · [Contact us](https://store.link/help/contact) · [Privacy](https://store.link/privacy) · [Terms](https://store.link/terms)
+[Storelink Help](https://store.link/help/) · [Contact us](https://store.link/help/contact) · [Privacy](https://store.link/privacy) · [Terms](https://store.link/terms)
 
 ## License
 

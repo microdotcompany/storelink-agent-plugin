@@ -1,12 +1,12 @@
 interface:
-  display_name: "Store.link"
-  short_description: "Create and run your Store.link store"
+  display_name: "Storelink"
+  short_description: "Create and run your Storelink store"
   brand_color: "#00AB55"
   default_prompt: "Use $storelink to create a store, add products, ship orders or see what sold this week."
 dependencies:
   tools:
     - type: "mcp"
       value: "storelink"
-      description: "Store.link connector"
+      description: "Storelink connector"
       transport: "streamable_http"
       url: "https://dashboard.store.link/mcp"

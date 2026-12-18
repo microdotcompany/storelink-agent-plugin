@@ -1,6 +1,6 @@
 # Contributing
 
-This repo is the Store.link plugin for Claude Code and for Codex/ChatGPT: one skill plus an MCP config pointing at `https://dashboard.store.link/mcp`. The MCP server itself lives in `microdotcompany/storelink-dashboard` (`server/src/modules/mcp/`).
+This repo is the Storelink plugin for Claude Code and for Codex/ChatGPT: one skill plus an MCP config pointing at `https://dashboard.store.link/mcp`. The MCP server itself lives in `microdotcompany/storelink-dashboard` (`server/src/modules/mcp/`).
 
 ## Layout
 
