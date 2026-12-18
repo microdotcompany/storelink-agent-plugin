@@ -2,17 +2,22 @@ name: Validate
 
 on:
   push:
+    branches-ignore: [claude]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npx -y @anthropic-ai/claude-code@2.1.352 plugin validate --strict --profile directory .
       - name: Versions match
         run: |
           claude=$(jq -r .version .claude-plugin/plugin.json)
@@ -22,6 +27,60 @@ jobs:
           [ "$claude" = "$portable" ] && [ "$claude" = "$skill" ]
       - name: No forbidden files
         run: |
-          ! find . -name .DS_Store -o -type l -not -path './.git/*' | grep .
           [ ! -f .gitmodules ]
-          ! find . -not -path './.git/*' \( -iname AGENTS.md -o -iname CLAUDE.md -o -iname GEMINI.md -o -name .cursorrules \) | grep .
+          if find . -not -path './.git/*' \( -type l -o -name .DS_Store -o -iname AGENTS.md -o -iname CLAUDE.md -o -iname GEMINI.md -o -name .cursorrules \) | grep .; then
+            exit 1
+          fi
+      - name: Build and validate the Claude plugin
+        run: |
+          out="$RUNNER_TEMP/claude"
+          mkdir -p "$out/.claude-plugin" "$out/skills/storelink"
+          cp README.md LICENSE .mcp.json "$out/"
+          cp skills/storelink/SKILL.md "$out/skills/storelink/"
+          cp .claude-plugin/marketplace.json "$out/.claude-plugin/"
+          cp assets/icon.png "$out/.claude-plugin/icon.png"
+          jq '.icon = "./.claude-plugin/icon.png"' .claude-plugin/plugin.json > "$out/.claude-plugin/plugin.json"
+          npx -y @anthropic-ai/claude-code@2.1.352 plugin validate --strict --profile directory "$out"
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: claude
+          path: ${{ runner.temp }}/claude
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+
+  publish-claude:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: publish-claude
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Prepare the distribution branch
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/claude; then
+            git switch --track origin/claude
+            git rm -r .
+          else
+            git switch --orphan claude
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          name: claude
+      - name: Publish the validated plugin
+        run: |
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "A newer commit is on main. Skipping this build."
+            exit 0
+          fi
+          git add .
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish Claude plugin from $GITHUB_SHA"
+          git push origin HEAD:refs/heads/claude
