@@ -19,7 +19,7 @@ This repo is the Store.link plugin for Claude Code and for Codex/ChatGPT: one sk
 - No secrets, hooks, commands, agents or `userConfig`. OpenAI's directory rejects them and Claude's chat surfaces ignore them.
 - No `.DS_Store` files, symlinks or submodules.
 - `mcp.json` holds only `type` and `url`. The Claude directory refuses an MCP list with `oauth` in it, and Codex skips a server that has the `com.openai` auth block. The server advertises its OAuth setup itself.
-- The icon is kept twice, beside each manifest's own path: Codex reads one copy and Claude's directory the other. Change both together. Don't write either path in docs or scripts: the Claude directory refuses a file that names an image, in case something runs it.
+- The only image is Claude's icon, named only by `.claude-plugin/plugin.json`. The Claude directory refuses a new plugin with any other image or font, or with other text (the Codex manifest, docs, scripts) that names an image. So the Codex manifest has no `logo` or `composerIcon`; give OpenAI the logo in its submission form. After the plugin is live, every image must stay exactly as it is.
 - No `AGENTS.md`, `CLAUDE.md` or other agent instruction files. The directory ships the whole repo as the plugin and refuses any file an agent may take as instructions, which is why these notes live here.
 - The skill is provider-neutral: write "the assistant", never "Claude" or "ChatGPT". Keep `SKILL.md` under 300 lines.
 - The tools describe themselves. The skill teaches workflow and domain (stores, the Product Sheet, live changes, customer emails, plan limits), not tool parameters. When a tool changes in the dashboard repo, check the recipes still match.
