@@ -24,3 +24,4 @@ jobs:
         run: |
           ! find . -name .DS_Store -o -type l -not -path './.git/*' | grep .
           [ ! -f .gitmodules ]
+          ! find . -not -path './.git/*' \( -iname AGENTS.md -o -iname CLAUDE.md -o -iname GEMINI.md -o -name .cursorrules \) | grep .
