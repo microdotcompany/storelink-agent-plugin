@@ -3,15 +3,7 @@
   "mcpServers": {
     "storelink": {
       "type": "streamable-http",
-      "url": "https://dashboard.store.link/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": { "mode": "cimd" }
-          }
-        }
-      }
+      "url": "https://dashboard.store.link/mcp"
     }
   }
 }
