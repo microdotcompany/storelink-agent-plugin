@@ -41,7 +41,7 @@ jobs:
           cp assets/icon.png "$out/.claude-plugin/icon.png"
           jq '.icon = "./.claude-plugin/icon.png"' .claude-plugin/plugin.json > "$out/.claude-plugin/plugin.json"
           if grep -riEn --include='*.md' --include='*.json' '(^|[[:space:]`])(/plugin |/mcp\b|(claude|codex) (plugin|mcp) |\.mcp\.json\b)' "$out"; then
-            echo "::error::Keep installation commands and config filenames in docs/setup.md."
+            echo "::error::Remove installation commands and config filenames from the Claude package text."
             exit 1
           fi
           npx -y @anthropic-ai/claude-code@2.1.352 plugin validate --strict --profile directory "$out"

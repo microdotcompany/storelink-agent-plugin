@@ -22,7 +22,7 @@ In the Claude developer portal, select the `claude` branch and leave the plugin 
 
 When adding a file the Claude plugin needs, include it in the build step in [the workflow](.github/workflows/validate.yml).
 
-Keep installation steps and terminal commands in [the connection guide](docs/setup.md). The directory scans even README examples for commands, so the shared README links to the guide on `main`.
+Keep installation steps and terminal commands out of the Claude package. The directory also scans README examples.
 
 ## Rules
 
@@ -45,4 +45,4 @@ To try the Codex install without touching your own config:
 CODEX_HOME=$(mktemp -d) sh -c 'codex plugin marketplace add . && codex plugin add storelink@storelink && codex mcp list'
 ```
 
-Codex CLI 0.177.4 and 0.179.0 install the skill but skip the server when its entry contains `extensions`. Keep the OAuth block for [ChatGPT submissions](https://developers.openai.com/plugins/build/plugins#configure-mcp-authentication). The [Codex setup](docs/setup.md#codex) covers adding the server separately.
+Codex CLI 0.177.4 and 0.179.0 install the skill but skip the server when its entry contains `extensions`. Keep the OAuth block for [ChatGPT submissions](https://developers.openai.com/plugins/build/plugins#configure-mcp-authentication).

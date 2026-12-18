@@ -4,7 +4,7 @@
 
 ## Use it
 
-Sign in with your Storelink account. If you run several stores, name the one you want to work on. See the [connection guide](https://github.com/microdotcompany/storelink-agent-plugin/blob/main/docs/setup.md) for help with your app.
+Sign in with your Storelink account. If you run several stores, name the one you want to work on.
 
 - **“What sold this week?”** See sales and top products without changing anything.
 - **“Create a store for my handmade candles.”** Choose a name, currency and where orders go. Grant Google Sheets access if prompted. Storelink publishes the store with sample products if you skip adding your own.
@@ -34,7 +34,7 @@ The plugin includes a skill and connects to [Storelink’s remote MCP server](ht
 
 ## Disconnect
 
-Open [AI agents](https://dashboard.store.link/ai-agents) in the Storelink dashboard and select **Disconnect** next to the app.
+Open AI agents in the Storelink dashboard and select **Disconnect** next to the app.
 
 ## Support
 
