@@ -1,8 +1,8 @@
 ---
 name: storelink
-description: Use when the user wants to create or manage a Storelink online store, including creating a new store, products (add, edit, price, stock, hide), categories, orders (find, ship, cancel, add tracking, take an order for a customer), customers, sales, best sellers and shipping times, coupons, pages (About, FAQ, policies), storefront design (hero, page sections, colors, logo, menus, announcement bar), store settings (open, closed or test mode, password, currency, language, shipping, checkout form, SEO, domain, where orders are sent, analytics, pixels, custom code, webhooks) and team members. Uses the Storelink connector tools.
+description: Use when the user wants to create, publish or manage a Storelink online store, including products (price, stock, variants, categories, Google Sheets sync), orders (find, create, ship, cancel, email customers tracking updates), customers, sales, best sellers, shipping times, creating or deleting coupons and pages, storefront design (hero, sections, colors, logo, menus, announcement bar), settings (store status, password, domain, currency, language, shipping, checkout, SEO, order destinations, analytics, pixels, custom code and webhooks), sending team invitations or changing team access.
 metadata:
-  version: 1.0.4
+  version: 1.0.5
 ---
 
 # Storelink
@@ -13,7 +13,7 @@ Storelink runs online stores. The connector's tools create stores, and read and 
 
 - **No Storelink tools?** The connector isn't connected or signed in. Ask the user to add Storelink in their app's connector or MCP settings and sign in with their Storelink account. Setup steps for each app are on the dashboard's **AI agents** page (https://dashboard.store.link/ai-agents).
 - **Pick the store.** Call `list_stores`. If there are several and the user hasn't said which, ask. Pass that `store_id` on every call for the rest of the conversation. If there are none, offer to create one.
-- **Roles.** Tools act with the user's role in each store, so some may be missing or return `insufficient_permission`. Domains, and resending or cancelling invites, are owner only. Say which role is needed (the owner changes roles in the dashboard) and don't retry.
+- **Roles.** Tools act with the user's role in each store, so some may be missing or return `insufficient_permission`. Only owners can change domains, resend or cancel invitations, or remove other members. Say which role is needed and don't retry.
 
 ## How a Storelink store works
 
@@ -81,7 +81,7 @@ Storelink keeps each store's products and orders in the user's Google Sheets. On
 2. Confirm: "This emails Jane Doe that order #10452 has shipped, with tracking number 1Z999AA1. Go ahead?"
 3. `update_order_status` with `status: "shipped"` and `note: "Tracking number: 1Z999AA1 (UPS)"`.
 
-Statuses are `pending`, `shipped`, `completed` and `cancelled`.
+Use `completed` for digital products and services, and `shipped` for other stores. Both support `pending` and `cancelled`.
 
 ### Take an order for a customer
 
@@ -123,7 +123,7 @@ Other shapes:
 3. `create_page` with `name: "About us"`, `path: "about-us"`, simple HTML `content` (headings, paragraphs, lists, images; scripts are stripped), `meta_title` and `meta_description`. New pages are added to the header menu.
 4. Share the page URL from the result.
 
-To edit a page, `list_pages`, `get_page`, then `update_page` with the whole new `content`. `published: false` hides a page without deleting it.
+To edit a page, call `list_pages`, then `get_page`. Pass only changed fields to `update_page`. For section edits, keep every block in order with its ID. Sending `content` replaces all sections with one text block. `published: false` hides a page without deleting it.
 
 ### "Change the hero text"
 
@@ -141,7 +141,7 @@ Special cases:
 
 - **Domain:** `update_store_domain`. The old address stops working at once; tell the user. For a custom domain, give them the DNS records from the result to add at their domain provider. Storelink doesn't check them.
 - **Language:** switching `language` with `update_translations` resets every storefront string to that language's defaults, custom wording included. Read `get_settings` page `translations` first so you can tell the user which custom wording was reset.
-- **Team:** `invite_team_member` with the email and role. Invites expire after 7 days. Member and invite ids come from `get_settings` page `team`.
+- **Team.** Get member and invite IDs from `get_settings` page `team`. `invite_team_member` and `resend_team_invite` send email invitations that expire after 7 days. `cancel_team_invite` invalidates the link. `update_team_member_role` changes permissions and `remove_team_member` revokes access immediately. The owner can't be removed or reassigned.
 
 ## Errors
 

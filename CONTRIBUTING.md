@@ -26,7 +26,7 @@ This repo is the Storelink plugin for Claude Code and for Codex/ChatGPT: one ski
 ## Validate
 
 ```
-claude plugin validate --strict .
+claude plugin validate --strict --profile directory .
 ```
 
 To try the Codex install without touching your own config:
@@ -34,3 +34,5 @@ To try the Codex install without touching your own config:
 ```
 CODEX_HOME=$(mktemp -d) sh -c 'codex plugin marketplace add . && codex plugin add storelink@storelink && codex mcp list'
 ```
+
+Codex CLI 0.177.4 and 0.179.0 install the skill but skip the server when its entry contains `extensions`. Keep the OAuth block for [ChatGPT submissions](https://developers.openai.com/plugins/build/plugins#configure-mcp-authentication). The [Codex setup](README.md#codex) covers adding the server separately.

@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npx -y @anthropic-ai/claude-code plugin validate --strict .
+      - run: npx -y @anthropic-ai/claude-code@2.1.352 plugin validate --strict --profile directory .
       - name: Versions match
         run: |
           claude=$(jq -r .version .claude-plugin/plugin.json)

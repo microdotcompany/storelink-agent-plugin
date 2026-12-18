@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://dashboard.store.link/oauth/authorize",
+            "tokenUrl": "https://dashboard.store.link/oauth/token",
             "client": { "mode": "cimd" }
           }
         }
